@@ -1,23 +1,16 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { Log } from "./login"; 
 
 function App() {
+  const handleClick = async () => {
+    const logID = await Log("info", "handler", "Button clicked in frontend app");
+    console.log("Log created with ID:", logID);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <h1>Frontend Logging Test</h1>
+      <button onClick={handleClick}>Click Me</button>
     </div>
   );
 }
